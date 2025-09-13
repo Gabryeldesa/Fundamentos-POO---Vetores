@@ -1,0 +1,56 @@
+package org.model;
+
+public class Aluno {
+
+    private String nome;
+    private double[] notas;
+
+
+    public Aluno() {
+        this.nome = "";
+        this.notas = new double[4];
+    }
+
+    public Aluno(String nome, double n1,  double n2,  double n3,  double n4) {
+        this.nome = nome;
+        this.notas = new double[4];
+        this.notas[0] = n1;
+        this.notas[1] = n2;
+        this.notas[2] = n3;
+        this.notas[3] = n4;
+    }
+
+
+    public void imprimirInformacoes() {
+        System.out.println("Nome: " + this.nome);
+        System.out.print("Notas: ");
+        for (double nota : this.notas) {
+            System.out.print(nota + " ");
+        }
+        System.out.println();
+    }
+
+
+    public double calcularMedia() {
+        double soma = 0;
+        for (double nota : this.notas) {
+            soma += nota;
+        }
+        return soma / this.notas.length;
+    }
+
+
+    public boolean verificarNotaAprovacao(double valor) {
+        for (double nota : this.notas) {
+            if (nota < valor) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public String getNome() {
+        return nome;
+    }
+
+}

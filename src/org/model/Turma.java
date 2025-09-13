@@ -1,0 +1,50 @@
+package org.model;
+
+public class Turma {
+    private String nomeTurma;
+    private String[] alunos;
+
+
+    public Turma() {
+        this.nomeTurma = "";
+        this.alunos = new String[5];
+    }
+
+    public Turma(String nomeTurma, String[] alunos) {
+        this.nomeTurma = nomeTurma;
+        this.alunos = alunos;
+    }
+
+
+    public void imprimirTurma() {
+        System.out.println("Turma: " + this.nomeTurma);
+        System.out.println("Alunos:");
+        for (String aluno : alunos) {
+            if (aluno != null) {
+                System.out.println(" - " + aluno);
+            }
+        }
+    }
+
+
+    public int quantidadeAlunos() {
+        int contador = 0;
+        for (String aluno : alunos) {
+            if (aluno != null) {
+                contador++;
+            }
+        }
+        return contador;
+    }
+
+
+    public boolean buscarAluno(String nome) {
+        for (String aluno : alunos) {
+            if (aluno != null && aluno.equalsIgnoreCase(nome)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+}
